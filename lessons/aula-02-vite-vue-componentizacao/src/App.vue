@@ -3,13 +3,22 @@ import { ref } from 'vue'
 import AppHeader from './components/AppHeader.vue'
 import ProjectCard from './components/ProjectCard.vue'
 import AppFooter from './components/AppFooter.vue'
+import SuggestionForm from './components/SuggestionForm.vue'
 
 const totalInteresses = ref(0)
 const ultimoInteresse = ref('')
 
+const totalSugestoes = ref(0)
+const ultimaSugestao = ref(null)
+
 function registrarInteresse(titulo) {
   totalInteresses.value++
   ultimoInteresse.value = titulo
+}
+
+function registrarSugestao(sugestao) {
+  totalSugestoes.value++
+  ultimaSugestao.value = sugestao
 }
 </script>
 
@@ -44,6 +53,29 @@ function registrarInteresse(titulo) {
 
         <p v-else>Nenhum interesse registrado.</p>
       </section>
+
+      <SuggestionForm @sugestao="registrarSugestao" />
+
+      <section class="suggestion-summary" aria-live="polite">
+        <h2>Resumo de sugestões</h2>
+
+        <p>
+          Total de sugestões válidas:
+          <strong data-testid="suggestion-total">{{ totalSugestoes }}</strong>
+        </p>
+
+        <div v-if="ultimaSugestao">
+          <h3>Última sugestão registrada</h3>
+
+          <p><strong>Título:</strong></p>
+          <p data-testid="suggestion-last-title">{{ ultimaSugestao.titulo }}</p>
+
+          <p><strong>Descrição:</strong></p>
+          <p data-testid="suggestion-last-description">{{ ultimaSugestao.descricao }}</p>
+        </div>
+
+        <p v-else>Nenhuma sugestão registrada nesta sessão.</p>
+      </section>
     </main>
 
     <AppFooter />
@@ -51,7 +83,8 @@ function registrarInteresse(titulo) {
 </template>
 
 <style scoped>
-.interest-summary {
+.interest-summary,
+.suggestion-summary {
   padding: 20px;
   margin-top: 20px;
   background: #edf5ef;
@@ -59,12 +92,23 @@ function registrarInteresse(titulo) {
   border-radius: 4px;
 }
 
-.interest-summary h2 {
+.interest-summary h2,
+.suggestion-summary h2 {
   margin-top: 0;
   color: #123d27;
 }
 
-.interest-summary p {
+.interest-summary p,
+.suggestion-summary p {
   line-height: 1.6;
+}
+
+.suggestion-summary h3 {
+  color: #123d27;
+}
+
+.suggestion-summary p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 </style>
