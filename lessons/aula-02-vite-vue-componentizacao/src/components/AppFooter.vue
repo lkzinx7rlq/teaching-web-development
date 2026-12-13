@@ -1,6 +1,6 @@
-<template>
+﻿<template>
   <footer class="app-footer">
-    <small>Desenvolvimento de Sistemas Web · IFMA · 2026</small>
+    <small>Desenvolvimento de Sistemas Web · IFMA · 2026 · Atividade individual</small>
   </footer>
 </template>
 
@@ -12,4 +12,5 @@
   border-top: 1px solid #d9e2dc;
 }
 </style>
+
 

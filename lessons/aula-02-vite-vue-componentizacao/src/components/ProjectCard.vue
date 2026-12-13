@@ -1,8 +1,8 @@
-<template>
+﻿<template>
   <article class="project-card">
     <p class="label">Desafio inicial</p>
-    <h2>Problema observado</h2>
-    <p>Como tornar as informações do projeto mais claras para a comunidade?</p>
+    <h2>Comunicação com a comunidade</h2>
+    <p>Facilitar o acesso da comunidade às informações do Projeto Integrador do IFMA.</p>
     <button type="button">Marcar interesse</button>
   </article>
 </template>
@@ -51,4 +51,5 @@ button:focus-visible {
   outline-offset: 3px;
 }
 </style>
+
 
