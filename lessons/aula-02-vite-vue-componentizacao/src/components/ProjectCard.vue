@@ -1,15 +1,48 @@
-﻿<template>
+﻿<script setup>
+import { ref } from 'vue'
+
+const props = defineProps({
+  titulo: {
+    type: String,
+    required: true
+  },
+  descricao: {
+    type: String,
+    required: true
+  }
+})
+
+const emit = defineEmits(['interesse'])
+const marcado = ref(false)
+
+function marcarInteresse() {
+  if (marcado.value) return
+
+  marcado.value = true
+  emit('interesse', props.titulo)
+}
+</script>
+
+<template>
   <article class="project-card">
     <p class="label">Desafio inicial</p>
-    <h2>Comunicação com a comunidade</h2>
-    <p>Facilitar o acesso da comunidade às informações do Projeto Integrador do IFMA.</p>
-    <button type="button">Marcar interesse</button>
+    <h2>{{ titulo }}</h2>
+    <p>{{ descricao }}</p>
+
+    <button
+      type="button"
+      :disabled="marcado"
+      @click="marcarInteresse"
+    >
+      {{ marcado ? 'Interesse registrado' : 'Marcar interesse' }}
+    </button>
   </article>
 </template>
 
 <style scoped>
 .project-card {
   padding: 24px;
+  margin-bottom: 16px;
   background: #f4f7f5;
   border-left: 8px solid #1f8f3a;
 }
@@ -40,10 +73,16 @@ button {
   background: #005c2e;
   border: 0;
   border-radius: 4px;
+  cursor: pointer;
 }
 
-button:hover {
+button:hover:not(:disabled) {
   background: #004522;
+}
+
+button:disabled {
+  background: #607568;
+  cursor: not-allowed;
 }
 
 button:focus-visible {
@@ -51,5 +90,3 @@ button:focus-visible {
   outline-offset: 3px;
 }
 </style>
-
-
